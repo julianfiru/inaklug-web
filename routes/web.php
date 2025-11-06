@@ -37,3 +37,8 @@ Route::get('/artikel', function () {
 Route::get('/hubungi-kami', function () {
     return view('hubungi');
 })->name('hubungi');
+
+// 
+use App\Http\Controllers\HubungiController;
+Route::get('/hubungi', [HubungiController::class, 'index'])->name('hubungi');
+Route::post('/hubungi/kirim', [HubungiController::class, 'kirimPesan'])->name('hubungi.kirim');

@@ -20,7 +20,17 @@ body {
     color: #333;
     font-size: 16px;
     padding-top: 85px;
+/* Experimental - tahap percobaan */
+    margin: 0;
+    padding-top: 0 !important;
 }
+
+main {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+/* Sampe sini percobaannya */
 
 .section-divider {
     max-width: 100%;
@@ -31,8 +41,8 @@ body {
 
 
 /* ========================================================================
-   RESPONSIVE HEADER - NO BLUR EFFECT
-   Horizontal gradient (purple left → blue right), same transparency, no blur
+   RESPONSIVE HEADER - CLEAN VERSION
+   Horizontal gradient (purple left → blue right), no blur
    ======================================================================== */
 
 /* ==================== HEADER BASE ==================== */
@@ -131,34 +141,51 @@ body {
     padding: 0;
 }
 
+/* ==================== SEARCH FORM - FIXED ==================== */
 .search-form {
     position: relative;
-    margin: 0;
-    display: flex;
-    align-items: center;
     width: 380px;
 }
 
 .search-icon {
     position: absolute;
-    left: 0;
+    left: 5px;
     top: 50%;
     transform: translateY(-50%);
-    z-index: 1;
-    width: 22px;
-    height: 22px;
+    width: 18px;
+    height: 18px;
+    fill: white;
+    pointer-events: none;
 }
 
 .search-input {
-    background: transparent;
-    border: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid white !important;
+    border-radius: 0 !important;
     color: white !important;
-    padding: 10px 12px 10px 35px;
-    border-radius: 0;
+    padding-left: 35px; /* ✅ Geser teks lebih ke kanan */
+    padding-right: 10px;
+    padding-top: 8px;
+    padding-bottom: 8px;
     width: 100%;
-    font-size: 16px;
-    outline: none;
+    font-size: 15px;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.search-input:focus {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 2px solid white !important;
+    border-radius: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+
+.search-input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
 }
 
 .search-input:-webkit-autofill,
@@ -167,19 +194,10 @@ body {
     -webkit-text-fill-color: white !important;
     -webkit-box-shadow: 0 0 0px 1000px transparent inset;
     transition: background-color 5000s ease-in-out 0s;
+    border-bottom: 2px solid white !important;
 }
 
-.search-input:focus {
-    border-bottom: 1px solid white;
-    background: transparent;
-    box-shadow: none;
-}
-
-.search-input::placeholder {
-    color: rgba(255, 255, 255, 0.7);
-    font-size: 16px;
-}
-
+/* ==================== BUTTON DAFTAR ==================== */
 .btn-daftar {
     background: #1a4d8f;
     color: white;
@@ -228,7 +246,6 @@ body {
     transition: all 0.3s;
 }
 
-/* Hamburger Animation when Active */
 .hamburger-btn.active span:nth-child(1) {
     transform: rotate(45deg) translate(7px, 7px);
 }
@@ -245,15 +262,12 @@ body {
     background: rgba(255, 255, 255, 0.8);
 }
 
-/* ==================== MOBILE DROPDOWN MENU (NO BLUR) ==================== */
+/* ==================== MOBILE DROPDOWN MENU ==================== */
 .mobile-dropdown {
     position: fixed;
     top: 90px;
     left: 0;
     right: 0;
-    /* SAME gradient as header: horizontal (90deg), purple left → blue right */
-    /* SAME transparency: 0.95 */
-    /* NO BLUR EFFECT */
     background: linear-gradient(90deg, rgba(70, 7, 78, 0.95) 0%, rgba(25, 123, 208, 0.95) 100%);
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     max-height: 0;
@@ -301,8 +315,9 @@ body {
 }
 
 /* Dropdown Search */
+/* ==================== MOBILE DROPDOWN SEARCH - FIXED ==================== */
 .dropdown-search {
-    margin-bottom: 18px;
+    margin-bottom: 20px;
 }
 
 .search-form-mobile {
@@ -313,30 +328,51 @@ body {
 
 .search-form-mobile .search-icon {
     position: absolute;
-    left: 15px;
+    left: 5px; /* ✅ Icon dengan jarak dari kiri */
+    top: 50%;
+    transform: translateY(-50%);
     width: 18px;
     height: 18px;
+    fill: white;
+    pointer-events: none;
+    z-index: 1;
 }
 
 .search-input-mobile {
-    background: rgba(255, 255, 255, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 25px;
-    color: white;
-    padding: 11px 20px 11px 45px;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.6) !important;
+    border-radius: 0 !important;
+    color: white !important;
+    padding: 11px 0 11px 32px !important; /* ✅ Padding kiri 32px agar ada jarak dengan icon */
     width: 100%;
     font-size: 15px;
+    outline: none !important;
+    box-shadow: none !important;
 }
 
 .search-input-mobile:focus {
-    background: rgba(255, 255, 255, 0.25);
-    border-color: white;
-    outline: none;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 2px solid white !important;
+    border-radius: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
 }
 
 .search-input-mobile::placeholder {
     color: rgba(255, 255, 255, 0.7);
 }
+
+.search-input-mobile:-webkit-autofill,
+.search-input-mobile:-webkit-autofill:hover,
+.search-input-mobile:-webkit-autofill:focus {
+    -webkit-text-fill-color: white !important;
+    -webkit-box-shadow: 0 0 0px 1000px transparent inset;
+    transition: background-color 5000s ease-in-out 0s;
+    border-bottom: 2px solid white !important;
+}
+
 
 /* Dropdown Button */
 .dropdown-button {
@@ -382,18 +418,15 @@ body {
         padding-right: 2rem;
     }
 
-    /* Hide desktop navigation and search */
     .header-desktop-nav,
     .header-desktop-right {
         display: none !important;
     }
 
-    /* Show hamburger menu */
     .header-mobile-burger {
         display: block;
     }
 
-    /* Logo adjustments */
     .logo-img {
         width: 50px;
         height: 50px;
@@ -404,7 +437,6 @@ body {
         font-size: 30px;
     }
 
-    /* Adjust dropdown position */
     .mobile-dropdown {
         top: 86px;
     }
@@ -431,9 +463,9 @@ body {
         font-size: 26px;
     }
 
-    /* Adjust dropdown for mobile */
     .mobile-dropdown {
         top: 76px;
+        padding: 0 10px;
     }
 
     .dropdown-content {
@@ -449,7 +481,27 @@ body {
         font-size: 14px;
         padding: 11px 25px;
     }
+
+    .search-form-mobile {
+        padding: 0 10px; /* ✅ Padding lebih kecil di layar kecil */
+    }
+    
+    .search-form-mobile .search-icon {
+        left: 20px;
+    }
+    
+    .search-input-mobile {
+        padding: 10px 0 10px 30px !important; /* ✅ Padding disesuaikan untuk layar kecil */
+        font-size: 14px;
+    }
+    
+    .search-form-mobile .search-icon {
+        left: 3px;
+        width: 16px;
+        height: 16px;
+    }
 }
+
 
 /* Desktop (>991px) */
 @media (min-width: 992px) {
@@ -457,12 +509,10 @@ body {
         padding-top: 100px;
     }
 
-    /* Ensure dropdown never shows on desktop */
     .mobile-dropdown {
         display: none !important;
     }
 
-    /* Ensure hamburger never shows on desktop */
     .header-mobile-burger {
         display: none !important;
     }
@@ -837,26 +887,66 @@ body {
     }
 }
 
-/* Section Titles */
+/* Section Titles - Responsive dengan clamp() */
 .section-title {
-    font-size: 32px;
+    font-size: clamp(1.5rem, 4vw, 2rem); /* 24px - 32px */
     font-weight: 530;
     color: #444;
-    margin-bottom: 30px;
+    margin-bottom: clamp(1.25rem, 3vw, 1.875rem); /* 20px - 30px */
 }
 
-/* Tentang Kami Section */
+/* Tentang Kami Section - Responsive Padding */
 .tentang-section {
     background: white;
-    padding-top: 6rem !important;
-    padding-bottom: 6rem !important;
+    padding-top: clamp(3rem, 8vw, 6rem) !important; /* 48px - 96px */
+    padding-bottom: clamp(3rem, 8vw, 6rem) !important;
 }
 
+/* Section Description - Fluid Typography */
 .section-description {
-    max-width: 1000px;
+    max-width: 90%; /* Responsive width */
     line-height: 1.8;
     color: #666;
-    font-size: 25px;
+    font-size: clamp(1rem, 2.5vw, 1.563rem); /* 16px - 25px */
+    padding: 0 clamp(1rem, 3vw, 2rem); /* Side padding responsif */
+}
+
+/* Responsive breakpoints untuk fine-tuning */
+@media (max-width: 991px) {
+    .tentang-section {
+        padding-top: clamp(2.5rem, 6vw, 4rem) !important;
+        padding-bottom: clamp(2.5rem, 6vw, 4rem) !important;
+    }
+    
+    .section-description {
+        max-width: 95%;
+        font-size: clamp(0.938rem, 2.2vw, 1.25rem); /* 15px - 20px */
+    }
+}
+
+@media (max-width: 768px) {
+    .section-title {
+        font-size: clamp(1.25rem, 5vw, 1.75rem); /* 20px - 28px */
+        margin-bottom: clamp(1rem, 2.5vw, 1.5rem);
+    }
+    
+    .section-description {
+        max-width: 100%;
+        font-size: clamp(0.875rem, 2vw, 1.125rem); /* 14px - 18px */
+        line-height: 1.6;
+    }
+}
+
+@media (max-width: 576px) {
+    .tentang-section {
+        padding-top: clamp(2rem, 5vw, 3rem) !important;
+        padding-bottom: clamp(2rem, 5vw, 3rem) !important;
+    }
+    
+    .section-description {
+        font-size: clamp(0.813rem, 1.8vw, 1rem); /* 13px - 16px */
+        padding: 0 clamp(0.5rem, 2vw, 1rem);
+    }
 }
 
 
@@ -1537,27 +1627,42 @@ body {
     }
 }
 
-/* Tentang Kami Hero Section - TIDAK DIUBAH */
-.tentang-hero-section {
+/*======== Tentang Kami Hero Section - TIDAK DIUBAH ====== */
+
+
+/* Pastikan inner-hero-section adalah child pertama dari main */
+.inner-hero-section:first-child {
+    margin-top: 0 !important;
+}
+
+/* ==================== INNER HERO SECTION - ADD BOTTOM PADDING ==================== */
+
+.inner-hero-section {
     position: relative;
     overflow: hidden;
-    height: 500px;
+    width: 100%;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    margin-bottom: 40px; /* ✅ Tambah jarak ke section dibawah */
 }
 
-.tentang-hero-image {
+.inner-hero-image {
     position: relative;
-    height: 500px;
     width: 100%;
+    height: auto;
+    margin-top: 0 !important;
 }
 
-.tentang-hero-image img {
-    height: 500px;
+.inner-hero-image img {
     width: 100%;
+    height: auto;
     object-fit: cover;
     display: block;
+    object-position: top;
+    margin-top: 0 !important;
 }
 
-.tentang-hero-overlay {
+.inner-hero-overlay {
     position: absolute;
     top: 0;
     left: 0;
@@ -1568,10 +1673,9 @@ body {
     align-items: flex-end;
     justify-content: flex-start;
     padding: 0 0 80px 200px;
-    box-sizing: border-box;
 }
 
-.tentang-hero-title {
+.inner-hero-title {
     color: white;
     font-size: 42px;
     font-weight: 600;
@@ -1582,146 +1686,160 @@ body {
     letter-spacing: 2px;
 }
 
-/* Responsive untuk Tentang & Layanan Hero */
-@media (max-width: 991px) {
-    .tentang-hero-section,
-    .layanan-hero-section {
-        height: 100vh;
+/* ==================== RESPONSIVE ==================== */
+
+/* Desktop only (>991px) - Potong gambar dengan fixed height */
+@media (min-width: 992px) {
+    .inner-hero-section {
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+        height: 500px;
+        margin-bottom: 50px; /* ✅ Jarak lebih besar di desktop */
     }
-    
-    .tentang-hero-image,
-    .layanan-hero-image {
-        height: 100vh;
+
+    .inner-hero-image {
+        position: relative;
+        width: 100%;
+        height: 500px;
+        overflow: hidden;
     }
-    
-    .tentang-hero-image img,
-    .layanan-hero-image img {
-        height: 100vh;
+
+    .inner-hero-image img {
+        width: 100%;
+        height: 500px;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+        margin-top: 0 !important;
     }
-    
-    .tentang-hero-overlay,
-    .layanan-hero-overlay {
-        padding-left: 50px;
-        padding-bottom: 60px;
-    }
-    
-    .tentang-hero-title,
-    .layanan-hero-title {
-        font-size: 28px;
+
+    .inner-hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(90deg, rgba(70, 7, 78, 0.85) 0%, rgba(70, 7, 78, 0.75) 30%, transparent 100%);
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-start;
+        padding: 0 0 80px 200px;
     }
 }
 
-@media (max-width: 768px) {
-    .tentang-hero-overlay,
-    .layanan-hero-overlay {
-        padding-left: 40px;
-        padding-bottom: 50px;
+/* Tablet & Mobile - Tetap auto height */
+@media (max-width: 991px) {
+    .inner-hero-section {
+        height: auto;
+        margin-bottom: 35px; /* ✅ Jarak sedang di tablet */
     }
     
-    .tentang-hero-title,
-    .layanan-hero-title {
+    .inner-hero-image {
+        height: auto;
+    }
+    
+    .inner-hero-image img {
+        height: auto;
+        object-fit: contain;
+    }
+}
+
+/* Tablet (768px - 991px) */
+@media (min-width: 768px) and (max-width: 991px) {
+    .inner-hero-overlay {
+        padding-left: 50px;
+        padding-bottom: 40px;
+    }
+    
+    .inner-hero-title {
+        font-size: 32px;
+    }
+}
+
+/* Mobile (max-width: 767px) */
+@media (max-width: 767px) {
+    .inner-hero-section {
+        margin-bottom: 30px; /* ✅ Jarak lebih kecil di mobile */
+    }
+    
+    .inner-hero-overlay {
+        padding-left: 40px;
+        padding-bottom: 30px;
+    }
+    
+    .inner-hero-title {
         font-size: 24px;
         letter-spacing: 1px;
     }
 }
 
+/* Small Mobile (max-width: 576px) */
 @media (max-width: 576px) {
-    .tentang-hero-overlay,
-    .layanan-hero-overlay {
-        padding-left: 30px;
-        padding-bottom: 40px;
+    .inner-hero-section {
+        margin-bottom: 25px; /* ✅ Jarak minimal di mobile kecil */
     }
     
-    .tentang-hero-title,
-    .layanan-hero-title {
+    .inner-hero-overlay {
+        padding-left: 30px;
+        padding-bottom: 25px;
+    }
+    
+    .inner-hero-title {
         font-size: 20px;
     }
 }
 
-/* Profil Section */
-.profil-section {
-    background: white;
-}
 
-.profil-image-wrapper {
-    overflow: hidden;
-    border-radius: 15px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-}
+/* ==================== PROFIL SECTION - FLUID RESPONSIVE ==================== */
 
-.profil-image-wrapper img {
-    transition: transform 0.5s ease;
-}
-
-.profil-image-wrapper:hover img {
-    transform: scale(1.05);
-}
-
-.profil-content {
-    padding: 0 20px;
-}
-
-.profil-text {
-    font-size: 17px;
-    line-height: 1.8;
-    color: #666;
-    margin-bottom: 20px;
-    text-align: justify;
-}
-
-/* Profil Section */
 .profil-section {
     background-color: #fff;
     color: #333;
+    padding: clamp(3rem, 8vw, 5rem) 0; /* 48px - 80px */
 }
 
+/* Heading Profil - Fluid Typography */
 .profil-heading {
-    font-size: 45px;
+    font-size: clamp(1.75rem, 4.5vw, 2.813rem); /* 28px - 45px */
     font-weight: 400;
     color: #444;
-    padding-bottom: 20px;
+    padding-bottom: clamp(1rem, 2vw, 1.25rem); /* 16px - 20px */
 }
 
+/* Profil Text - Fluid Typography */
 .profil-text {
-    font-size: 25px;
+    font-size: clamp(1rem, 2.5vw, 1.563rem); /* 16px - 25px */
     line-height: 1.7;
     color: #555;
     text-align: justify;
-    padding-bottom: 35px;
+    padding-bottom: clamp(1.5rem, 3vw, 2.188rem); /* 24px - 35px */
 }
 
-/* Gambar */
-.profil-section img {
-    border-radius: 10px;
-    object-fit: cover;
-    transition: transform 0.3s ease;
-}
-
-.profil-section img:hover {
-    transform: scale(1.02);
-}
-
-/* Visi & Misi */
+/* Visi & Misi Heading - Fluid Typography */
 .visi-misi-heading {
-    font-size: 40px;
+    font-size: clamp(1.5rem, 3.5vw, 2.5rem); /* 24px - 40px */
     font-weight: 700;
     color: #333;
-    margin-bottom: 10px;
+    margin-bottom: clamp(0.5rem, 1vw, 0.625rem); /* 8px - 10px */
 }
 
+/* Visi & Misi Text - Fluid Typography */
 .visi-misi-text {
-    font-size: 20px;
+    font-size: clamp(0.938rem, 2vw, 1.25rem); /* 15px - 20px */
     line-height: 1.8;
     color: #555;
     text-align: justify;
 }
 
-/* Tombol */
+/* Button Layanan - Responsive */
 .btn-outline-custom {
     display: inline-block;
-    padding: 15px 60px;
+    padding: clamp(0.75rem, 1.5vw, 0.938rem) clamp(2.5rem, 5vw, 3.75rem); /* 12px-15px / 40px-60px */
     border-radius: 50px;
-    font-size: 20px;
+    font-size: clamp(1rem, 2vw, 1.25rem); /* 16px - 20px */
     font-weight: 600;
     text-decoration: none;
     background-color: transparent;
@@ -1734,6 +1852,7 @@ body {
     -webkit-background-clip: text;
     background-image: linear-gradient(90deg, #46074E, #197BD0);
     z-index: 0;
+    white-space: nowrap;
 }
 
 /* Outline gradasi modern tanpa warning */
@@ -1742,17 +1861,16 @@ body {
     position: absolute;
     inset: 0;
     border-radius: 50px;
-    padding: 2px; /* ketebalan outline */
+    padding: 2px;
     background: linear-gradient(90deg, #46074E, #197BD0);
     mask: 
         linear-gradient(#fff 0 0) content-box, 
         linear-gradient(#fff 0 0);
-    mask-composite: exclude; /* standar modern */
+    mask-composite: exclude;
     pointer-events: none;
     z-index: -1;
 }
 
-/* Hover effect */
 .btn-outline-custom:hover {
     color: #fff;
     background-image: linear-gradient(90deg, #46074E, #197BD0);
@@ -1760,7 +1878,90 @@ body {
     background-clip: border-box;
 }
 
+/* ==================== RESPONSIVE BREAKPOINTS ==================== */
 
+/* Tablet (768px - 991px) */
+@media (max-width: 991px) {
+    .profil-section {
+        padding: clamp(2.5rem, 6vw, 4rem) 0;
+    }
+    
+    .profil-heading {
+        font-size: clamp(1.5rem, 4vw, 2.25rem); /* 24px - 36px */
+    }
+    
+    .profil-text {
+        font-size: clamp(0.938rem, 2.2vw, 1.25rem); /* 15px - 20px */
+        line-height: 1.6;
+    }
+    
+    .visi-misi-heading {
+        font-size: clamp(1.25rem, 3vw, 2rem); /* 20px - 32px */
+    }
+    
+    .visi-misi-text {
+        font-size: clamp(0.875rem, 1.8vw, 1.125rem); /* 14px - 18px */
+    }
+}
+
+/* Mobile (max-width: 767px) */
+@media (max-width: 767px) {
+    .profil-section {
+        padding: clamp(2rem, 5vw, 3rem) 0;
+    }
+    
+    .profil-heading {
+        font-size: clamp(1.25rem, 3.5vw, 1.75rem); /* 20px - 28px */
+    }
+    
+    .profil-text {
+        font-size: clamp(0.875rem, 2vw, 1.063rem); /* 14px - 17px */
+    }
+    
+    .visi-misi-heading {
+        font-size: clamp(1.125rem, 2.5vw, 1.5rem); /* 18px - 24px */
+    }
+    
+    .visi-misi-text {
+        font-size: clamp(0.813rem, 1.6vw, 0.938rem); /* 13px - 15px */
+    }
+    
+    .btn-outline-custom {
+        font-size: clamp(0.875rem, 1.8vw, 1rem); /* 14px - 16px */
+        padding: clamp(0.625rem, 1.2vw, 0.75rem) clamp(2rem, 4vw, 2.5rem);
+    }
+}
+
+/* Small Mobile (max-width: 576px) */
+@media (max-width: 576px) {
+    .profil-section {
+        padding: clamp(1.5rem, 4vw, 2.5rem) 0;
+    }
+    
+    .profil-heading {
+        font-size: clamp(1.125rem, 3vw, 1.5rem); /* 18px - 24px */
+    }
+    
+    .profil-text {
+        font-size: clamp(0.813rem, 1.8vw, 0.938rem); /* 13px - 15px */
+        line-height: 1.5;
+    }
+    
+    .visi-misi-heading {
+        font-size: clamp(1rem, 2.2vw, 1.25rem); /* 16px - 20px */
+    }
+    
+    .visi-misi-text {
+        font-size: clamp(0.75rem, 1.5vw, 0.875rem); /* 12px - 14px */
+    }
+    
+    .btn-outline-custom {
+        font-size: clamp(0.813rem, 1.6vw, 0.938rem); /* 13px - 15px */
+        padding: clamp(0.563rem, 1vw, 0.688rem) clamp(1.5rem, 3vw, 2rem);
+        width: 100%; /* Full width on small mobile */
+        text-align: center;
+    }
+}
 
 
 /* Hubungi Section pada Tentang */
@@ -1779,54 +1980,89 @@ body {
     margin-bottom: 8px;
 }
 
-/* Responsive untuk Tentang Kami */
-@media (max-width: 991px) {
-    .tentang-hero-section {
-        height: 220px;
+/* Desktop & Tablet Layout (768px+) - Layout Horizontal sesuai Referensi */
+@media (min-width: 768px) {
+    .profil-container {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: start;
     }
     
-    .tentang-hero-image {
-        height: 220px;
+    /* Profil text - full width */
+    .order-mobile-1 {
+        order: 1;
+        flex: 0 0 100%;
+        margin-bottom: 50px;
     }
     
-    .tentang-hero-image img {
-        height: 220px;
+    /* Baris 1: Gambar 1 & Gambar 2 berdampingan */
+    .order-mobile-2 {
+        order: 2;
+        flex: 0 0 50%;
+        padding-right: 15px;
+        margin-bottom: 40px;
     }
     
-    .tentang-hero-overlay {
-        padding-bottom: 25px;
+    .order-mobile-4 {
+        order: 3;
+        flex: 0 0 50%;
+        padding-left: 15px;
+        margin-bottom: 40px;
     }
     
-    .tentang-hero-title {
-        font-size: 32px;
-        margin-left: 20px;
+    /* Baris 2: Visi & Misi berdampingan */
+    .order-mobile-3 {
+        order: 4;
+        flex: 0 0 50%;
+        padding-right: 15px;
+    }
+    
+    .order-mobile-5 {
+        order: 5;
+        flex: 0 0 50%;
+        padding-left: 15px;
+    }
+}
+
+/* Mobile Layout (767px dan kebawah) - Vertikal seperti sebelumnya */
+@media (max-width: 767px) {
+    .profil-container {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .order-mobile-1 { order: 1; }
+    .order-mobile-2 { order: 2; }
+    .order-mobile-3 { order: 3; }
+    .order-mobile-4 { order: 4; }
+    .order-mobile-5 { order: 5; }
+    
+    .profil-section .row > div {
+        margin-bottom: 30px;
+    }
+}
+
+/* Fix spacing berlebihan - hapus padding/margin pada tablet */
+@media (min-width: 768px) and (max-width: 991px) {
+    .profil-section {
+        padding-top: 40px !important;
+        padding-bottom: 60px !important;
+    }
+    
+    /* Hapus margin berlebihan untuk inner hero section */
+    .inner-hero-section {
+        margin-bottom: 0 !important;
+    }
+}
+
+/* Spacing untuk mobile - Profil Section */
+@media (max-width: 767px) {
+    .profil-section .row > div {
+        margin-bottom: 30px;
     }
     
     .profil-content {
         padding: 0;
-    }
-}
-
-@media (max-width: 768px) {
-    .tentang-hero-section {
-        height: 180px;
-    }
-    
-    .tentang-hero-image {
-        height: 180px;
-    }
-    
-    .tentang-hero-image img {
-        height: 180px;
-    }
-    
-    .tentang-hero-overlay {
-        padding-bottom: 20px;
-    }
-    
-    .tentang-hero-title {
-        font-size: 24px;
-        margin-left: 10px;
     }
     
     .profil-text {
@@ -1846,28 +2082,493 @@ body {
     }
 }
 
-/* Page Layanan Kami - TIDAK DIUBAH */
+/* ==================== ARTIKEL PAGE - COMPLETE STYLES ==================== */
 
-.layanan-hero-section {
+/* ==================== ARTIKEL HERO SECTION ==================== */
+
+/* ==================== ARTIKEL HERO SECTION - FIXED ==================== */
+
+/* Base Styles - All Devices */
+.artikel-hero-section {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+.artikel-hero-image {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.artikel-hero-image img {
+    width: 100%;
+    display: block;
+    margin-top: 0 !important;
+}
+
+.artikel-hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, rgba(70, 7, 78, 0.85) 0%, rgba(70, 7, 78, 0.75) 30%, transparent 100%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: 0 0 80px 200px;
+    box-sizing: border-box;
+    /* ❌ HAPUS vertical-align: top; - tidak berguna di sini */
+}
+
+.artikel-hero-content {
+    max-width: 800px;
+}
+
+.artikel-category {
+    display: inline-block;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.artikel-hero-title {
+    color: white;
+    font-size: 42px;
+    font-weight: 400;
+    margin: 0;
+    line-height: 1.3;
+    letter-spacing: 0.5px;
+}
+
+/* Desktop (≥992px) - Fixed Height */
+@media (min-width: 992px) {
+    .artikel-hero-section {
+        height: 500px;
+    }
+
+    .artikel-hero-image {
+        height: 500px;
+    }
+
+    .artikel-hero-image img {
+        height: 500px;
+        object-fit: cover;
+        object-position: center;
+    }
+}
+
+/* Tablet (768px - 991px) */
+@media (min-width: 768px) and (max-width: 991px) {
+    .artikel-hero-section {
+        height: auto;
+    }
+    
+    .artikel-hero-image {
+        height: auto;
+    }
+    
+    .artikel-hero-image img {
+        height: auto;
+        object-fit: contain;
+    }
+
+    .artikel-hero-overlay {
+        padding-left: 50px;
+        padding-bottom: 60px;
+    }
+    
+    .artikel-hero-title {
+        font-size: 28px;
+    }
+}
+
+/* Mobile (≤767px) */
+@media (max-width: 767px) {
+    .artikel-hero-section {
+        height: auto;
+    }
+    
+    .artikel-hero-image {
+        height: auto;
+    }
+    
+    .artikel-hero-image img {
+        height: auto;
+        object-fit: contain;
+    }
+
+    .artikel-hero-overlay {
+        padding-left: 40px;
+        padding-bottom: 50px;
+    }
+    
+    .artikel-hero-title {
+        font-size: 24px;
+    }
+}
+
+/* Small Mobile (≤576px) */
+@media (max-width: 576px) {
+    .artikel-hero-overlay {
+        padding-left: 30px;
+        padding-bottom: 40px;
+    }
+    
+    .artikel-hero-title {
+        font-size: 20px;
+    }
+    
+    .artikel-category {
+        font-size: 12px;
+    }
+}
+
+/* ==================== FEATURED ARTICLES SECTION (2 Cards) - UPDATED ==================== */
+
+.featured-articles-section {
+    background: white;
+    padding: 60px 0;
+}
+
+/* ✅ Container dengan Max Width yang Sama */
+.featured-articles-section .container {
+    max-width: 1200px; /* ✅ Sama dengan articles-list-section */
+    margin: 0 auto;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.featured-article-card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    height: 100%;
+}
+
+.featured-article-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.featured-article-image {
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+}
+
+.featured-article-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.featured-article-card:hover .featured-article-image img {
+    transform: scale(1.05);
+}
+
+.featured-article-content {
+    padding: 25px 20px;
+}
+
+.featured-article-content h3 {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #333;
+    margin: 0;
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+/* Tablet (≤991px) */
+@media (max-width: 991px) {
+    .featured-articles-section .container {
+        max-width: 100%;
+    }
+    
+    .featured-article-image {
+        height: 300px;
+    }
+    
+    .featured-article-content h3 {
+        font-size: 17px;
+    }
+}
+
+/* Mobile (≤768px) */
+@media (max-width: 768px) {
+    .featured-article-image {
+        height: 250px;
+    }
+    
+    .featured-article-content h3 {
+        font-size: 16px;
+    }
+}
+
+/* Small Mobile (≤576px) */
+@media (max-width: 576px) {
+    .featured-article-image {
+        height: 200px;
+    }
+    
+    .featured-article-content h3 {
+        font-size: 15px;
+    }
+    
+    .featured-article-content {
+        padding: 20px 15px;
+    }
+}
+
+/* ==================== ARTICLES LIST SECTION - CENTERED ==================== */
+
+.articles-list-section {
+    background: white;
+    padding-top: 60px !important;
+    padding-bottom: 60px !important;
+}
+
+/* ✅ Container untuk Artikel - Max Width yang Sama */
+.articles-list-section .container {
+    max-width: 1200px; /* ✅ Lebar container diperbesar */
+    margin: 0 auto;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Section Title - Align Left dalam Container */
+.articles-section-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #5a5a5a;
+    text-align: left;
+    letter-spacing: 1px;
+    margin-bottom: 40px;
+    padding-left: 0; /* ✅ Tidak ada padding tambahan */
+}
+
+/* ✅ Articles List Container - Full Width dalam Container */
+.articles-list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    width: 100%; /* ✅ Full width dari container */
+    margin: 0; /* ✅ Tidak ada margin center lagi */
+}
+
+/* Article List Item - Borderless dengan Border saat Hover */
+.article-list-item {
+    display: flex;
+    gap: 25px;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+/* Hover Effect - Border Tipis Muncul */
+.article-list-item:hover {
+    transform: translateX(5px);
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.article-list-image {
+    flex-shrink: 0;
+    width: 400px; /* ✅ Diperbesar kembali karena container lebih lebar */
+    height: 200px; /* ✅ Tinggi diperbesar */
+    overflow: hidden;
+}
+
+.article-list-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.article-list-item:hover .article-list-image img {
+    transform: scale(1.05);
+}
+
+.article-list-content {
+    flex: 1;
+    padding: 25px 30px 25px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.article-list-title {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #333;
+    margin: 0 0 10px 0;
+    transition: color 0.3s ease;
+}
+
+/* Title berubah warna saat hover */
+.article-list-item:hover .article-list-title {
+    color: #46074E;
+}
+
+.article-list-meta {
+    font-size: 14px;
+    color: #999;
+    margin: 0;
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+/* Tablet (≤991px) */
+@media (max-width: 991px) {
+    .articles-list {
+        max-width: 100%; /* ✅ Full width di tablet */
+    }
+    
+    .article-list-item {
+        flex-direction: column;
+    }
+    
+    .article-list-image {
+        width: 100%;
+        height: 200px;
+    }
+    
+    .article-list-content {
+        padding: 20px;
+    }
+    
+    .articles-section-title {
+        font-size: 22px;
+        padding-left: 10px;
+    }
+}
+
+/* Mobile (≤768px) */
+@media (max-width: 768px) {
+    .article-list-title {
+        font-size: 16px;
+    }
+    
+    .articles-section-title {
+        font-size: 20px;
+        padding-left: 5px;
+    }
+    
+    .article-list-image {
+        height: 180px;
+    }
+}
+
+/* Small Mobile (≤576px) */
+@media (max-width: 576px) {
+    .articles-section-title {
+        font-size: 18px;
+        padding-left: 0;
+    }
+    
+    .article-list-image {
+        height: 160px;
+    }
+    
+    .article-list-title {
+        font-size: 15px;
+    }
+    
+    .article-list-content {
+        padding: 15px;
+    }
+}
+/* ==================== PAGINATION ==================== */
+
+.artikel-pagination {
+    margin-top: 50px;
+}
+
+.artikel-pagination .pagination {
+    gap: 10px;
+    justify-content: center;
+}
+
+.artikel-pagination .page-item .page-link {
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.artikel-pagination .page-item.active .page-link {
+    background: linear-gradient(90deg, #46074E 0%, #197BD0 100%);
+    border-color: transparent;
+    color: white;
+}
+
+.artikel-pagination .page-item .page-link:hover {
+    background: linear-gradient(90deg, #46074E 0%, #197BD0 100%);
+    border-color: transparent;
+    color: white;
+}
+
+.artikel-pagination .page-item.disabled .page-link {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Responsive Pagination */
+@media (max-width: 576px) {
+    .artikel-pagination .page-item .page-link {
+        width: 40px;
+        height: 40px;
+        font-size: 14px;
+    }
+}
+
+/* ==================== HUBUNGI KAMI PAGE STYLES ==================== */
+
+/* Page Layanan Kami - revisi *==========*/
+
+.hubungi-hero-section {
     position: relative;
     overflow: hidden;
     height: 500px;
 }
 
-.layanan-hero-image {
+.hubungi-hero-image {
     position: relative;
     height: 500px;
     width: 100%;
 }
 
-.layanan-hero-image img {
+.hubungi-hero-image img {
     height: 500px;
     width: 100%;
     object-fit: cover;
     display: block;
 }
 
-.layanan-hero-overlay {
+.hubungi-hero-overlay {
     position: absolute;
     top: 0;
     left: 0;
@@ -1881,14 +2582,14 @@ body {
     box-sizing: border-box;
 }
 
-.layanan-hero-overlay .container {
+.hubungi-hero-overlay .container {
     padding-left: 0 !important;
     padding-right: 0 !important; /* opsional */
     margin-left: 40px; /* jarak dari tepi kiri yang bisa diubah */
     max-width: none; /* biar tidak terbatasi */
 }
 
-.layanan-hero-title {
+.hubungi-hero-title {
     color: white;
     font-size: 42px;
     font-weight: 600;
@@ -1897,4 +2598,378 @@ body {
     margin-left: 5px;
     text-transform: uppercase;
     letter-spacing: 2px;
+}
+
+/* Kirim Pesan Section */
+.kirim-pesan-section {
+    background: white;
+    padding: 80px 0;
+}
+
+.kirim-pesan-title {
+    font-size: 32px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 50px;
+    text-align: left;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    font-size: 15px;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.form-group label span {
+    color: #dc3545;
+}
+
+.form-control {
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 12px 15px;
+    font-size: 15px;
+    transition: all 0.3s;
+}
+
+.form-control:focus {
+    border-color: #46074E;
+    box-shadow: 0 0 0 0.2rem rgba(70, 7, 78, 0.15);
+    outline: none;
+}
+
+.form-control::placeholder {
+    color: #ccc;
+}
+
+textarea.form-control {
+    min-height: 200px;
+    resize: vertical;
+}
+
+/* ==================== CAPTCHA & BUTTON ALIGNMENT ==================== */
+
+/* Captcha Wrapper */
+.captcha-wrapper {
+    margin: 30px 0;
+    display: flex;
+    justify-content: center; /* ✅ Captcha di tengah */
+}
+
+/* Button Kirim Pesan - Center Aligned */
+.btn-kirim-pesan {
+    background: transparent;
+    color: transparent;
+    padding: 14px 60px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    background-clip: text;
+    -webkit-background-clip: text;
+    background-image: linear-gradient(90deg, #46074E, #197BD0);
+    position: relative;
+    overflow: hidden;
+    z-index: 0;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    display: block; /* ✅ Block agar bisa di-center */
+    margin: 0 auto; /* ✅ Tengah horizontal */
+}
+
+.btn-kirim-pesan::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50px;
+    padding: 2px;
+    background: linear-gradient(90deg, #46074E, #197BD0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.btn-kirim-pesan:hover:not(:disabled) {
+    color: #fff;
+    background-image: linear-gradient(90deg, #46074E, #197BD0);
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(70, 7, 78, 0.3);
+}
+
+.btn-kirim-pesan:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ✅ Wrapper untuk button agar bisa di-center */
+.text-center {
+    text-align: center;
+}
+
+/* ==================== CUSTOM ALERTS ==================== */
+.alert-custom {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    animation: slideDown 0.4s ease-out;
+    position: relative;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.alert-custom.alert-success {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    border: 1px solid #28a745;
+    color: #155724;
+}
+
+.alert-custom.alert-danger {
+    background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+    border: 1px solid #dc3545;
+    color: #721c24;
+}
+
+.alert-icon {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.alert-custom.alert-success .alert-icon {
+    color: #28a745;
+}
+
+.alert-custom.alert-danger .alert-icon {
+    color: #dc3545;
+}
+
+.alert-content {
+    flex: 1;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.alert-content strong {
+    font-weight: 700;
+    display: block;
+    margin-bottom: 3px;
+}
+
+.alert-close {
+    background: transparent;
+    border: none;
+    font-size: 28px;
+    line-height: 1;
+    color: inherit;
+    opacity: 0.6;
+    cursor: pointer;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.3s;
+}
+
+.alert-close:hover {
+    opacity: 1;
+}
+
+.alert-close span {
+    display: block;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .alert-custom {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .alert-icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .alert-content {
+        font-size: 14px;
+    }
+
+    .alert-close {
+        font-size: 24px;
+    }
+}
+
+/* ==================== LOKASI SECTION - IMPROVED ==================== */
+.lokasi-section {
+    background: white;
+    padding: 80px 0 30px 0; /* ✅ Padding bawah dikecilkan dari 50px jadi 30px */
+}
+
+/* ✅ Container untuk alignment yang konsisten */
+.lokasi-section .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.lokasi-title {
+    font-size: 28px; /* ✅ Diperbesar dari 24px */
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 40px;
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding-left: 40px; /* ✅ Sejajar dengan konten kantor box */
+}
+
+/* ✅ Kantor Box - Stacked Vertically dengan Padding Kiri */
+.kantor-box {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0 0 0 40px; /* ✅ Padding kiri 40px - sejajar dengan title */
+    box-shadow: none;
+    margin-bottom: 30px;
+}
+
+.kantor-box h3 {
+    font-size: 18px; /* ✅ Diperbesar dari 16px */
+    font-weight: 600; /* ✅ Dikurangi dari 700 */
+    color: #333;
+    margin-bottom: 15px;
+    text-transform: capitalize;
+}
+
+.kantor-box p {
+    font-size: 16px; /* ✅ Diperbesar dari 14px */
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 5px;
+}
+
+.kantor-box p strong {
+    color: #333;
+    font-weight: 600; /* ✅ Dikurangi dari default 700 */
+}
+
+/* ✅ Force single column layout */
+.lokasi-section .row {
+    display: flex;
+    flex-direction: column;
+}
+
+.lokasi-section .col-md-6 {
+    max-width: 100%;
+    flex: 0 0 100%;
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+/* Tablet (≤991px) */
+@media (max-width: 991px) {
+    .lokasi-section {
+        padding: 60px 0 25px 0; /* ✅ Padding bawah dikecilkan */
+    }
+
+    .lokasi-title {
+        font-size: 24px;
+        margin-bottom: 35px;
+        padding-left: 30px; /* ✅ Sejajar dengan kantor-box di tablet */
+    }
+
+    .kantor-box {
+        margin-bottom: 28px;
+        padding-left: 30px; /* ✅ Padding kiri lebih kecil di tablet */
+    }
+
+    .kantor-box h3 {
+        font-size: 17px;
+    }
+
+    .kantor-box p {
+        font-size: 15px;
+    }
+}
+
+/* Mobile & Tablet (≤768px) */
+@media (max-width: 768px) {
+    .lokasi-section {
+        padding: 50px 0 20px 0; /* ✅ Padding bawah dikecilkan */
+    }
+
+    .lokasi-title {
+        font-size: 22px;
+        margin-bottom: 30px;
+        padding-left: 20px; /* ✅ Sejajar dengan kantor-box di mobile */
+    }
+
+    .kantor-box {
+        margin-bottom: 25px;
+        padding-left: 20px; /* ✅ Padding kiri lebih kecil di mobile */
+    }
+
+    .kantor-box h3 {
+        font-size: 16px;
+    }
+
+    .kantor-box p {
+        font-size: 14px;
+    }
+}
+
+/* Mobile Small (≤576px) */
+@media (max-width: 576px) {
+    .lokasi-section {
+        padding: 40px 0 15px 0; /* ✅ Padding bawah dikecilkan */
+    }
+
+    .lokasi-title {
+        font-size: 20px;
+        padding-left: 15px; /* ✅ Sejajar dengan kantor-box di mobile kecil */
+    }
+
+    .kantor-box {
+        margin-bottom: 20px;
+        padding-left: 15px; /* ✅ Padding kiri minimal di mobile kecil */
+    }
+
+    .kantor-box h3 {
+        font-size: 15px;
+    }
+
+    .kantor-box p {
+        font-size: 13px;
+    }
 }

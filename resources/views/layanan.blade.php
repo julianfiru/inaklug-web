@@ -5,17 +5,19 @@
 @section('content')
 
 <!-- Section 1: Hero Banner Layanan Kami -->
-<section class="layanan-hero-section">
-    <div class="layanan-hero-image">
+<!-- Hero Section -->
+<section class="inner-hero-section">
+    <div class="inner-hero-image">
         <img src="{{ asset('images/gatescambride.png') }}" alt="Layanan Kami" class="w-100">
-        <div class="layanan-hero-overlay">
+        <div class="inner-hero-overlay">
             <div class="container">
-                <h1 class="layanan-hero-title">LAYANAN KAMI</h1>
+                <h1 class="inner-hero-title">LAYANAN KAMI</h1>
             </div>
         </div>
     </div>
 </section>
 
+<!-- Section 2: Daftar Layanan Kami -->
 <section class="layanan-list-section py-5">
   <div class="layanan-container">
     <div class="row g-4">
